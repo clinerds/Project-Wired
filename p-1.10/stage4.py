@@ -24,11 +24,11 @@ plt.rcParams.update({
 })
 
 # --- experiment switches (change these between runs) ---
-RUN_NAME = "1_baseline"     # used for the plot filename
+RUN_NAME = "4_weight_half"     # used for the plot filename
 WIRING = "crossed"          # "crossed" or "straight"
 DASH_ENABLED = False        # False = only the neurons move the fly
-left_W = 1.0                # strength of the wire leaving the left eye
-right_W = 1.0               # strength of the wire leaving the right eye
+left_W = 0.5                # strength of the wire leaving the left eye
+right_W = 0.5               # strength of the wire leaving the right eye
 
 # --- settings ---
 WORLD_MIN = -10
@@ -159,6 +159,7 @@ for step in range(STEPS):
           "| LM", int(left_Motor.spiked), "RM", int(right_Motor.spiked))
           
 print("steps on the left wall:", sum(1 for p in fly_history if p == WORLD_MIN))
+print("eyes:", left_Eye.count, right_Eye.count, "| motors:", left_Motor.count, right_Motor.count)
 
 # --- plot ---
 plt.plot(steps_history, threat_history, label="threat", color=THREAT_COLOR)
